@@ -1,6 +1,6 @@
 # Usage
 
-Encoding a message
+Encoding a message  
 Decoding a message
 
 # Assembly Structure
