@@ -1,7 +1,7 @@
 # Usage
 
-Encoding a message  
-Decoding a message
+[Encoding a message](https://github.com/duaneedwards/nHapi/wiki/Encoding-a-message)  
+[Decoding a message](https://github.com/duaneedwards/nHapi/wiki/Decoding-a-message)
 
 # Assembly Structure
 
