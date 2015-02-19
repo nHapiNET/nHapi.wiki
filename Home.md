@@ -5,7 +5,7 @@
 
 # Assembly Structure
 
-There are 9 major assemblies:
+There are 10 major assemblies:
 
 - Hapi.Base.: assembly contains the core components for parsing/encoding messages. Contains the base classes and interfaces for datatypes, segments, and messages.
 - NHapi.Model.V21: assembly for HL7 version 2.1. Contains data types, segments, and messages that follow the HL7 2.1 schema.
@@ -14,6 +14,7 @@ There are 9 major assemblies:
 - NHapi.Model.V231: assembly for HL7 version 2.3.1. Contains data types, segments, and messages that follow the HL7 2.3.1 schema.
 - NHapi.Model.V24: assembly for HL7 version 2.4. Contains data types, segments, and messages that follow the HL7 2.4 schema.
 - NHapi.Model.V25: assembly for HL7 version 2.5. Contains data types, segments, and messages that follow the HL7 2.5 schema.
+- NHapi.Model.V251: assembly for HL7 version 2.51. Contains data types, segments, and messages that follow the HL7 2.51 schema.
 - NHapi.NUnit: assembly for the unit tests for the base library and v2.x libraries.
 - NHapi.NUnit.Additional: additional unit test library.
 
