@@ -16,7 +16,6 @@ There are 10 major assemblies:
 - NHapi.Model.V25: assembly for HL7 version 2.5. Contains data types, segments, and messages that follow the HL7 2.5 schema.
 - NHapi.Model.V251: assembly for HL7 version 2.51. Contains data types, segments, and messages that follow the HL7 2.51 schema.
 - NHapi.NUnit: assembly for the unit tests for the base library and v2.x libraries.
-- NHapi.NUnit.Additional: additional unit test library.
 
 # Namespaces
 
