@@ -3,7 +3,7 @@ string message = @"MSH|^~\&|CohieCentral|COHIE|Clinical Data Provider|TCH|200602
 
 PipeParser parser = new PipeParser();
 IMessage m = parser.Parse(message);
-QRYR02 qryR02 = m as QRYR02;
+QRY_R02 qryR02 = m as QRY_R02;
 Assert.IsNotNull(qryR02);
 Assert.AreEqual("38923", qryR02.QRD.GetWhoSubjectFilter(0).IDNumber.Value);
 ```
