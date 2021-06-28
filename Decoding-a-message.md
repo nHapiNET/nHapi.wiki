@@ -1,9 +1,10 @@
-```
-string message = @"MSH|^~\&|CohieCentral|COHIE|Clinical Data Provider|TCH|20060228155525||QRY^R02^QRY_R02|1|P|2.3|QRD|20060228155525|R|I||||10^RD&Records&0126|38923^^^^^^^^&TCH|||";
+```csharp
+var message = @"MSH|^~\&|CohieCentral|COHIE|Clinical Data Provider|TCH|20060228155525||QRY^R02^QRY_R02|1|P|2.3|QRD|20060228155525|R|I||||10^RD&Records&0126|38923^^^^^^^^&TCH|||";
 
-PipeParser parser = new PipeParser();
-IMessage m = parser.Parse(message);
-QRY_R02 qryR02 = m as QRY_R02;
+var parser = new PipeParser();
+var parsed = parser.Parse(message);
+var qryR02 = parsed as QRY_R02;
+
 Assert.IsNotNull(qryR02);
 Assert.AreEqual("38923", qryR02.QRD.GetWhoSubjectFilter(0).IDNumber.Value);
 ```
@@ -16,32 +17,33 @@ For example ADT^A01, ADT^A04, ADT^A08 and ADT^A13 event types will all be parsed
 
 The following unit test illustrates this behaviour:
 
-```
+```csharp
 [Test]
 public void TestADTA04IsMappedAsA01()
 {
-	string hl7Data = @"MSH|^~\&|CohieCentral|COHIE|Clinical Data Provider|TCH|20060228155525||ADT^A04|1|P|2.5.1|
+    var hl7Data = @"MSH|^~\&|CohieCentral|COHIE|Clinical Data Provider|TCH|20060228155525||ADT^A04|1|P|2.5.1|
 EVN|
 PID|1|12345
 PV1|1";
-	PipeParser parser = new PipeParser();
-	IMessage msg = parser.Parse(hl7Data);
 
-	Assert.IsNotNull(msg, "Message should not be null");
-	ADT_A01 a04 = (ADT_A01)msg;
+    var parser = new PipeParser();
+    var msg = parser.Parse(hl7Data);
 
-	Assert.AreEqual("A04", a04.MSH.MessageType.TriggerEvent.Value);
-	Assert.AreEqual("1", a04.PID.SetIDPID.Value);
+    Assert.IsNotNull(msg, "Message should not be null");
+    var a04 = (ADT_A01)msg;
+
+    Assert.AreEqual("A04", a04.MSH.MessageType.TriggerEvent.Value);
+    Assert.AreEqual("1", a04.PID.SetIDPID.Value);
 }
 ```
 
 The Event to Structure Map for each version of HL7 supported can be found below:
 
-- [v2.1](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V21/EventMapping/EventMap.properties)
-- [v2.2](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V22/EventMapping/EventMap.properties)
-- [v2.3](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V23/EventMapping/EventMap.properties)
-- [v2.3.1](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V231/EventMapping/EventMap.properties)
-- [v2.4](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V24/EventMapping/EventMap.properties)
-- [v2.5](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V25/EventMapping/EventMap.properties)
-- [v2.5.1](https://github.com/duaneedwards/nHapi/blob/master/NHapi20/NHapi.Model.V251/EventMapping/EventMap.properties)
+- [v2.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V21/EventMapping/EventMap.properties)
+- [v2.2](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V22/EventMapping/EventMap.properties)
+- [v2.3](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V23/EventMapping/EventMap.properties)
+- [v2.3.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V231/EventMapping/EventMap.properties)
+- [v2.4](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V24/EventMapping/EventMap.properties)
+- [v2.5](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V25/EventMapping/EventMap.properties)
+- [v2.5.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V251/EventMapping/EventMap.properties)
 
