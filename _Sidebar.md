@@ -2,6 +2,7 @@
 * [Getting Started](Getting-Started)
 * [Encoding a message](Encoding-a-message)
 * [Decoding a message](Decoding-a-message)
+  * [Unexpected-Segments](https://github.com/nHapiNET/nHapi/wiki/Decoding-a-message#unexpected-segments)
 * [Configuration Options](Configuration-Options)
 * [Text Escaping](Text-Escaping)
 * [nHapi Structure](NHapi-Structure)
