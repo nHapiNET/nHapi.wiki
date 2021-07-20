@@ -42,13 +42,47 @@ public void Parse_V23_ADT_A01()
     var allNextOfKin = adtA01.GetAll("NK12");
 
     Assert.IsNotNull(allNextOfKin);
-    Assert.IsNotEmpty(allNextOfKin);
+    Assert.That(nextOfKinGroup2, Has.Count.EqualTo(2));
     Assert.AreEqual(
         "test@test.com",
         ((Model.V23.Segment.NK1)allNextOfKin[0]).GetPhoneNumber(0).EmailAddress.Value);
     Assert.AreEqual(
         "test2@test.com",
         ((Model.V23.Segment.NK1)allNextOfKin[1]).GetPhoneNumber(0).EmailAddress.Value);
+}
+```
+What happens if the unexpected segments do not follow on from each other?
+```csharp
+[Test]
+public void Parse_V23_ADT_A01()
+{
+    var message =
+        "MSH|^~\\&|V500|01010|TEST|TEST|20170130125848||ADT^A01|12345||2.3||||||8859/1\r"
+        + "EVN|A01|20170130125600|||12345|20170130125600\r"
+        + "PID|1|12345^^^PATIENT MASTER^MRN^|12345^^^PATIENT MASTER^MRN^||TEST||20101114|F||4|16 Bothar Na Tra^^Ireland^^^1101^home^^||||2303|1||12345^^^EPISODE NUMBER^FIN NBR^|12312312310||||||0|Not Known / Not Stated||1101||\r"
+        + "PV1|1|I|TEST^08^011^A207^^Bed(s)^A207|01||^^^^^^|0121212J^Stephen^Peter^J^^Dr^^^Doctor Provider Number^Personnel^^^DOCUPIN^|||ONC|||1|01|||0121212J^Stephen^Peter^J^^Dr^^^Doctor Provider Number^Personnel^^^DOCUPIN^|8|12345^0^^^Visit Id|5M^20170130125600|||||||||||||||||||B2021||Active|||20170130125600\r"
+        + "NK1|1||||0404111111^^^test@test.com||Proxy\r"
+        + "IN1|0001|2|314000|||||||||19800101|||1|BARDOUN^LEA SACHA|1|19981201|AVENUE FRANC GOLD 8^^LUXEMBOURGH^^6780^150|||||||||||||||||\r"
+        + "NK1|2||||0404111112^^^test2@test.com||Proxy 2";
+
+    var parser = new PipeParser();
+
+    var adtA01 = (NHapi.Model.V23.Message.ADT_A01)parser.Parse(message);
+    var nextOfKinGroup2 = adtA01.GetAll("NK12");
+
+    Assert.IsNotNull(nextOfKinGroup2);
+    Assert.That(nextOfKinGroup2, Has.Count.EqualTo(1));
+    Assert.AreEqual(
+        "test@test.com",
+        ((Model.V23.Segment.NK1)nextOfKinGroup2[0]).GetPhoneNumber(0).EmailAddress.Value);
+
+    var nextOfKinGroup3 = adtA01.GetAll("NK13");
+
+    Assert.IsNotNull(nextOfKinGroup2);
+    Assert.That(nextOfKinGroup3, Has.Count.EqualTo(1));
+    Assert.AreEqual(
+        "test2@test.com",
+        ((Model.V23.Segment.NK1)nextOfKinGroup3[0]).GetPhoneNumber(0).EmailAddress.Value);
 }
 ```
 # Event Map to Code Structure Mappings
