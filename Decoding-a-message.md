@@ -11,18 +11,18 @@ Assert.AreEqual("38923", qryR02.QRD.GetWhoSubjectFilter(0).IDNumber.Value);
 
 # Unexpected Segments
 
-What happens if there is a segment in a HL7 message which is not expected, see below for examples of what that means.
+What happens if there is a segment in an HL7 message which is not expected? See below for some examples of what that means...
 
 - A segment appears in the message payload for a given message type i.e. `ADT_A01` which is not defined in the specification for that message type.
 - A segment repeats which should not repeat (according to the specification)
 - A segment appears out of sequence (according to the HL7 specification segment sequence is important)
 - A non-standard segment appears in the message payload.
 
-The example below shows a (non-standard) message payload for message type `ADT_A01` and how to access the out of sequence segment data, in this message type the `NK1` segments should come after the `PID` segment and before the `PV1` segment (according to the V2.3 HL7 specification).
+The example below shows a (non-standard) message payload for message type `ADT_A01` and how to access the out of sequence segment data. In this message type the `NK1` segments should come after the `PID` segment and before the `PV1` segment (according to the V2.3 HL7 specification).
 
-Instead of parsing these segments and inserting them into the existing (standard) group `NK1` it creates a new (2nd) group and appends occurrence of the group to the end of the group name `NK1{group occurrence}` i.e. the 2nd `NK1` group would be called `NK12` and a 3rd group would be `NK13` and so on.
+Instead of parsing these segments and inserting them into the existing (standard) group `NK1` it creates a new (2nd) group and appends the occurrence of the group to the end of the group name `NK1{group occurrence}` i.e. the 2nd `NK1` group would be called `NK12` and a 3rd group would be `NK13` and so on.
 
-It does this because the parser has already moved on passed the original (standard) group and not found any `NK1` segments to parse and will not make any assumptions about where the segment should go, especially when there a groups of repeatable segments such as `Procedure` or `Insurance`.
+It does this because the parser has already moved on passed the original (standard) group and not found any `NK1` segments to parse and will not make any assumptions about where the segment should go, especially when there are groups of repeatable segments such as `Procedure` or `Insurance`.
 
 ```csharp
 [Test]
@@ -53,9 +53,9 @@ public void Parse_V23_ADT_A01()
 ```
 # Event Map to Code Structure Mappings
 
-Some message types are not mapped to their exact same event type and this can cause some confusion when you first encounter it.
+Some message types are not mapped to their exact same event type which can cause some confusion when you first encounter it.
 
-For example ADT^A01, ADT^A04, ADT^A08 and ADT^A13 event types will all be parsed into the ADT^01 structure.
+For example, ADT^A01, ADT^A04, ADT^A08 and ADT^A13 event types will all be parsed into the ADT^01 structure.
 
 The following unit test illustrates this behaviour:
 
