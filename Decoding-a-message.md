@@ -122,4 +122,9 @@ The Event to Structure Map for each version of HL7 supported can be found below:
 - [v2.4](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V24/EventMapping/EventMap.properties)
 - [v2.5](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V25/EventMapping/EventMap.properties)
 - [v2.5.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V251/EventMapping/EventMap.properties)
+- [v2.6](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V26/EventMapping/EventMap.properties)
+- [v2.7](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V27/EventMapping/EventMap.properties)
+- [v2.7.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V271/EventMapping/EventMap.properties)
+- [v2.8](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V28/EventMapping/EventMap.properties)
+- [v2.8.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V281/EventMapping/EventMap.properties)
 
