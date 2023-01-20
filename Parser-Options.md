@@ -26,7 +26,7 @@ example usage:
 
 ```csharp
 var parser = new PipeParser();
-var options = new ParserOptions { AllowUnknownVersions = "ST" };
+var options = new ParserOptions { AllowUnknownVersions = true };
 
 var parsed = parser.Parse(message, options);
 ```
