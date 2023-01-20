@@ -1,8 +1,10 @@
-* [All Versions of nHapi](#all-versions-of-nhapi)
-  * [Package Manager Console](#package-manager-console)
-  * [.NET CLI](#net-cli)
-  * [PackageReference](#packagereference)
-* [nHapi Version 3.0.0+](#nhapi-version-300)
+# Getting Started
+
+- [All Versions of nHapi](#all-versions-of-nhapi)
+  - [Package Manager Console](#package-manager-console)
+  - [.NET CLI](#net-cli)
+  - [PackageReference](#packagereference)
+- [nHapi Version 3.0.0+](#nhapi-version-300)
 
 ## All Versions of nHapi
 
@@ -13,6 +15,7 @@ This package contains `nhapi.base` (the core of nHapi's parsing and encoding fun
 Follow one of the below methods to add a nHapi reference to your project.
 
 ### Package Manager Console
+
 Using the package manager console within visual studio, simply run the following command:
 
 ```shell
@@ -20,12 +23,15 @@ PM > Install-Package nhapi
 ```
 
 ### .NET CLI
+
 From your console of choice assuming you have dotnet core installed.
+
 ```shell
 > dotnet add package nhapi
 ```
 
 ### PackageReference
+
 Or add a package reference to your csproj
 
 ```xml
@@ -33,6 +39,7 @@ Or add a package reference to your csproj
 ```
 
 ## nHapi Version 3.0.0+
+
 Starting with nHapi version 3.0.0 it is now possible to install just the parts if nHapi you actually need; For example you may only need the object models for HL7 `2.4` specifications plus `nhapi.base`.
 
 In this case you would just install the NuGet package `nhapi.model.v24` and it will automatically install `nhapi.base` since all of the object model NuGet packages depends on `nhapi.base`.

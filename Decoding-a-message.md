@@ -1,3 +1,5 @@
+# Decoding a message
+
 ```csharp
 var message = @"MSH|^~\&|CohieCentral|COHIE|Clinical Data Provider|TCH|20060228155525||QRY^R02^QRY_R02|1|P|2.3|QRD|20060228155525|R|I||||10^RD&Records&0126|38923^^^^^^^^&TCH|||";
 
@@ -9,7 +11,7 @@ Assert.IsNotNull(qryR02);
 Assert.AreEqual("38923", qryR02.QRD.GetWhoSubjectFilter(0).IDNumber.Value);
 ```
 
-# Unexpected Segments
+## Unexpected Segments
 
 What happens if there is a segment in an HL7 message which is not expected? See below for some examples of what that means...
 
@@ -51,7 +53,9 @@ public void Parse_V23_ADT_A01()
         ((Model.V23.Segment.NK1)allNextOfKin[1]).GetPhoneNumber(0).EmailAddress.Value);
 }
 ```
+
 What happens if the unexpected segments do not follow on from each other?
+
 ```csharp
 [Test]
 public void Parse_V23_ADT_A01()
@@ -85,7 +89,8 @@ public void Parse_V23_ADT_A01()
         ((Model.V23.Segment.NK1)nextOfKinGroup3[0]).GetPhoneNumber(0).EmailAddress.Value);
 }
 ```
-# Event Map to Code Structure Mappings
+
+## Event Map to Code Structure Mappings
 
 Some message types are not mapped to their exact same event type which can cause some confusion when you first encounter it.
 
@@ -127,4 +132,3 @@ The Event to Structure Map for each version of HL7 supported can be found below:
 - [v2.7.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V271/EventMapping/EventMap.properties)
 - [v2.8](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V28/EventMapping/EventMap.properties)
 - [v2.8.1](https://github.com/nHapiNET/nHapi/blob/master/src/NHapi.Model.V281/EventMapping/EventMap.properties)
-

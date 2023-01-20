@@ -1,4 +1,6 @@
-# Assembly Structure
+# nHapi Structure
+
+## Assembly Structure
 
 There are 10 major assemblies:
 
@@ -12,16 +14,14 @@ There are 10 major assemblies:
 - NHapi.Model.V251: assembly for HL7 version 2.51. Contains data types, segments, and messages that follow the HL7 2.51 schema.
 - NHapi.NUnit: assembly for the unit tests for the base library and v2.x libraries.
 
-# Namespaces
+## Namespaces
 
 - NHapi.Base.dll:
-
 - NHapi.Base.Model: provides for all of the base classes for data types, messages, segments, etc
 - NHapi.Base.Parser: provides for all parsing of HL7 messages in pipe delimited and XML.
 - NHapi.Base.SourceGeneration: provides for all regeneration of the HL7 2.x schemas.
 - NHapi.Model.V2X.dll:
-
 - NHapi.Model.V2X.Datatype: contains the datatype (i.e. CE, TX, ST) for the HL7 2.X schema
 - NHapi.Model.V2X.Group: contains the groups for the HL7 2.X schema.  Groups are used to represent groupings of message fields (i.e. ADT_A01_Insurance)
-- NHapi.Model.V2X.Message: contains the messages (i.e ADT_A01, ACK, etc) for the HL7 2.X schema. 
+- NHapi.Model.V2X.Message: contains the messages (i.e ADT_A01, ACK, etc) for the HL7 2.X schema.
 - NHapi.Model.V2X.Segment: contains the segments (i.e. PID, MSH, etc) for the HL7 2.X schema.

@@ -1,3 +1,5 @@
+# Encoding a message
+
 Below is very basic example of how to encode a HL7 message.
 
 ```csharp
