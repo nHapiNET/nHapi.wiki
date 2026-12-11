@@ -1,6 +1,6 @@
 # Customising Validation
 
-Every nHapi parser applies a validation context while it parses and encodes messages. You can swap the context to raise length limits, scope rules to one HL7 version or switch validation off.
+Every nHapi parser applies a validation context while it parses and encodes messages. You can swap the context to raise length limits, scope rules to one HL7 version or switch validation off. For validation in general, see [Validating a message](Validating-a-message).
 
 Some options on this page arrive in the next release, after `3.2.4`. Each section says which version you need.
 
